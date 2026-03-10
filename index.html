@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>دليل صيدليات تيزنيت</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#eef7f2;
+direction:rtl;
+}
+
+/* شاشة البداية */
+
+#splash{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#0f8a5f;
+color:white;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+z-index:999;
+}
+
+#splash img{
+width:150px;
+margin-bottom:20px;
+}
+
+/* رأس التطبيق */
+
+header{
+background:#0f8a5f;
+color:white;
+padding:15px;
+text-align:center;
+font-size:20px;
+}
+
+/* الصفحة الرئيسية */
+
+.menu{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+padding:15px;
+}
+
+.menu button{
+padding:20px;
+border:none;
+border-radius:12px;
+background:white;
+font-size:16px;
+box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* البحث */
+
+.search{
+padding:10px;
+text-align:center;
+}
+
+.search input{
+width:90%;
+padding:10px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+/* البطاقات */
+
+.card{
+background:white;
+margin:10px;
+padding:15px;
+border-radius:12px;
+box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+
+.card h3{
+margin-top:0;
+}
+
+.call{
+background:#28a745;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:8px;
+}
+
+.map{
+background:#007bff;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:8px;
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- شاشة الترحيب -->
+
+<div id="splash">
+
+<img src="logo.png">
+
+<h2>
+دليل صيدليات تيزنيت  
+Guide des Pharmacies de Tiznit
+</h2>
+
+<p>
+مرحبا بكم في تطبيق يساعدكم على معرفة صيدليات الحراسة والمداومة في مدينة تيزنيت
+</p>
+
+<p>
+Bienvenue dans l'application des pharmacies de Tiznit
+</p>
+
+</div>
+
+<!-- التطبيق -->
+
+<div id="app" class="hidden">
+
+<header>
+💊 دليل صيدليات تيزنيت
+</header>
+
+<!-- القائمة الرئيسية -->
+
+<div class="menu">
+
+<button onclick="show('night')">🌙 صيدلية الحراسة</button>
+
+<button onclick="show('weekend')">📅 صيدليات المداومة</button>
+
+<button onclick="show('pharmacies')">💊 جميع الصيدليات</button>
+
+<button onclick="show('doctors')">👨‍⚕️ الأطباء</button>
+
+<button onclick="show('emergency')">🚑 أرقام الطوارئ</button>
+
+<button onclick="openMap('pharmacies tiznit')">🗺 الخريطة</button>
+
+</div>
+
+<!-- البحث -->
+
+<div class="search">
+<input id="search" placeholder="🔎 ابحث عن صيدلية / Rechercher">
+</div>
+
+<!-- صيدلية الحراسة -->
+
+<div id="night" class="card hidden">
+
+<h3>🌙 صيدلية الحراسة اليوم</h3>
+
+<p>
+Pharmacie El Fath  
+صيدلية الفتح
+</p>
+
+<p>
+📍 Lot El Fath 01 - Tiznit
+</p>
+
+<p>
+📞 0528863442
+</p>
+
+<button class="call" onclick="location.href='tel:0528863442'">اتصال</button>
+
+<button class="map" onclick="openMap('Pharmacie El Fath Tiznit')">الخريطة</button>
+
+</div>
+
+<!-- صيدليات المداومة -->
+
+<div id="weekend" class="card hidden">
+
+<h3>📅 صيدليات المداومة</h3>
+
+<p>
+Pharmacie Abouzaid  
+صيدلية أبو زيد
+</p>
+
+<p>
+📞 0528601500
+</p>
+
+</div>
+
+<!-- جميع الصيدليات -->
+
+<div id="pharmacies">
+
+<div class="card">
+<h3>Pharmacie El Fath / صيدلية الفتح</h3>
+<p>📍 Lot El Fath</p>
+<p>📞 0528863442</p>
+<button class="call" onclick="location.href='tel:0528863442'">اتصال</button>
+<button class="map" onclick="openMap('Pharmacie El Fath Tiznit')">الموقع</button>
+</div>
+
+<div class="card">
+<h3>Pharmacie Abouzaid / صيدلية أبو زيد</h3>
+<p>📍 Route Aglou</p>
+<p>📞 0528601500</p>
+<button class="call" onclick="location.href='tel:0528601500'">اتصال</button>
+<button class="map" onclick="openMap('Pharmacie Abouzaid Tiznit')">الموقع</button>
+</div>
+
+<div class="card">
+<h3>Pharmacie Souk / صيدلية السوق</h3>
+<p>📍 Route Tafraoute</p>
+<p>📞 0528860200</p>
+<button class="call" onclick="location.href='tel:0528860200'">اتصال</button>
+<button class="map" onclick="openMap('Pharmacie Souk Tiznit')">الموقع</button>
+</div>
+
+<div class="card">
+<h3>Pharmacie Al Amal / صيدلية الأمل</h3>
+<p>📍 Avenue 30</p>
+<p>📞 0528861729</p>
+<button class="call" onclick="location.href='tel:0528861729'">اتصال</button>
+<button class="map" onclick="openMap('Pharmacie Al Amal Tiznit')">الموقع</button>
+</div>
+
+<div class="card">
+<h3>Pharmacie Europe / صيدلية أوروبا</h3>
+<p>📍 Amicale</p>
+<p>📞 0528863545</p>
+<button class="call" onclick="location.href='tel:0528863545'">اتصال</button>
+<button class="map" onclick="openMap('Pharmacie Europe Tiznit')">الموقع</button>
+</div>
+
+<div class="card">
+<h3>Pharmacie Afrag / صيدلية أفراك</h3>
+<p>📍 Boulevard Idriss El Harti</p>
+<p>📞 0528600788</p>
+<button class="call" onclick="location.href='tel:0528600788'">اتصال</button>
+<button class="map" onclick="openMap('Pharmacie Afrag Tiznit')">الموقع</button>
+</div>
+
+</div>
+
+<!-- الأطباء -->
+
+<div id="doctors" class="card hidden">
+
+<h3>👨‍⚕️ الأطباء</h3>
+
+<p>
+Dr Ahmed  
+طبيب عام
+</p>
+
+<p>
+📞 0600000000
+</p>
+
+</div>
+
+<!-- الطوارئ -->
+
+<div id="emergency" class="card hidden">
+
+<h3>🚑 أرقام الطوارئ</h3>
+
+<p>🚓 الشرطة : 19</p>
+
+<p>🚑 الوقاية المدنية : 15</p>
+
+<p>🏥 مستشفى الحسن الأول</p>
+
+</div>
+
+</div>
+
+<script>
+
+/* شاشة البداية */
+
+setTimeout(function(){
+
+document.getElementById("splash").style.display="none"
+
+document.getElementById("app").classList.remove("hidden")
+
+},3000)
+
+/* التنقل */
+
+function show(id){
+
+document.querySelectorAll(".card").forEach(x=>x.classList.add("hidden"))
+
+document.getElementById(id).classList.remove("hidden")
+
+}
+
+/* البحث */
+
+document.getElementById("search").addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase()
+
+document.querySelectorAll("#pharmacies .card").forEach(function(card){
+
+card.style.display=
+card.innerText.toLowerCase().includes(value)
+?"block":"none"
+
+})
+
+})
+
+/* الخريطة */
+
+function openMap(place){
+
+window.open("https://www.google.com/maps/search/"+place)
+
+}
+
+</script>
+
+</body>
+</html>
